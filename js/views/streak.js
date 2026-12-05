@@ -4,6 +4,7 @@
 import { h, btn, toast } from '../ui.js';
 import { DAYS, GOAL, todayStr, learnable, isMastered, planDay, taskState, difficulty, targetAt } from '../journey.js';
 import { sfx } from '../sfx.js';
+import { dailySignCard, quizCard, stopDailyViews } from './daily.js';
 
 const BADGE_LIST = [
   { id: 'first_day', emoji: '🌱', name: 'أول يوم' },
@@ -134,6 +135,7 @@ export function createStreakView(app) {
     const { streak, j, today } = await loadAll();
     const pos = position(j, today);
     const mast = masteryOf();
+    stopDailyViews();
     root.innerHTML = '';
     const fire = streak.days >= 7 ? '🔥' : streak.days >= 3 ? '✨' : streak.days >= 1 ? '⭐' : '💤';
 
@@ -144,6 +146,11 @@ export function createStreakView(app) {
       h('div', { style: { display: 'flex', justifyContent: 'center', gap: '32px', marginTop: '10px' } },
         h('div', h('div', { style: { fontSize: '1.4rem', fontWeight: '700', color: 'var(--amber)' } }, (streak.totalXP || 0) + ' ⭐'), h('div.small.muted', 'مجموع النقاط')),
         h('div', h('div', { style: { fontSize: '1.4rem', fontWeight: '700', color: 'var(--ok)' } }, (streak.todayXP || 0) + ' XP'), h('div.small.muted', 'نقاط اليوم')))));
+
+    // إشارة اليوم واختبار اليوم
+    const dsc = dailySignCard(app, today);
+    if (dsc) root.append(dsc);
+    root.append(quizCard(app, today));
 
     // التقدّم نحو الهدف
     const expected = pos.day ? targetAt(pos.day, mast.n) / Math.max(1, mast.n) : 0;
