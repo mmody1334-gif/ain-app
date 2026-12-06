@@ -50,7 +50,12 @@ p { margin: 0; }
 .brand img { width: 36px; height: 36px; flex: none; border-radius: 10px; }
 .brand h1 { font-size: 1.35rem; line-height: 1.1; }
 .brand small { display: block; color: var(--muted); font-size: .72rem; margin-top: 2px; }
-.chip-status { font-size: .74rem; padding: 4px 10px; border-radius: 99px; background: var(--surface2); color: var(--muted); white-space: nowrap; }
+/* #55536e: تباين 6.07 على --surface2 الفاتح (#6a6880 = 4.43 أقل من 4.5 المطلوب للنص الصغير) */
+.chip-status { font-size: .74rem; padding: 4px 10px; border-radius: 99px; background: var(--surface2); color: #55536e; white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip-status { color: var(--muted); }
+}
+:root[data-theme="dark"] .chip-status { color: var(--muted); }
 .chip-status.ok { background: var(--ok-soft); color: var(--ok); }
 .chip-status.warn { background: var(--amber-soft); color: var(--amber); }
 
